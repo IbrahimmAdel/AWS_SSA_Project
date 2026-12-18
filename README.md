@@ -154,7 +154,3 @@ terraform apply
 Approximate on-demand cost for the minimum-capacity setup in `us-east-1` is **~$260–280/month**, dominated by RDS Multi-AZ and NAT Gateway data processing charges. See Section 15 of the deployment guide for a full breakdown and cost-optimization tips.
 
 ---
-
-## License
-
-Add a license of your choice (e.g. MIT) if this repository will be public.
