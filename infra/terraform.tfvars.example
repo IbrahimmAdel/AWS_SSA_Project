@@ -1,0 +1,40 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is gitignored by default in most setups — do not commit
+# real secrets or account-specific values to source control.
+
+project_name = "webapp"
+environment  = "prod"
+aws_region   = "us-east-1"
+azs          = ["us-east-1a", "us-east-1b"]
+
+# --- Networking --------------------------------------------------------
+vpc_cidr                  = "10.0.0.0/16"
+public_subnet_cidrs       = ["10.0.1.0/24", "10.0.2.0/24"]
+private_app_subnet_cidrs  = ["10.0.11.0/24", "10.0.12.0/24"]
+private_data_subnet_cidrs = ["10.0.21.0/24", "10.0.22.0/24"]
+single_nat_gateway         = false # set true only for cheaper dev/test environments
+
+# --- Compute -------------------------------------------------------------
+instance_type           = "t3.micro"
+asg_min_size             = 2
+asg_max_size             = 6
+asg_desired_capacity     = 2
+app_port                 = 80
+target_cpu_utilization   = 50
+
+# --- Database --------------------------------------------------------------
+db_engine                  = "mysql" # or "postgres"
+db_engine_version          = "8.0"
+db_instance_class          = "db.t3.medium"
+db_allocated_storage       = 100
+db_name                    = "webapp"
+db_master_username         = "admin"
+db_backup_retention_period = 7
+
+# --- DNS / TLS (optional — leave blank to skip Route 53 + HTTPS) -----------
+domain_name         = "" # e.g. "www.example.com"
+hosted_zone_id      = "" # Route 53 hosted zone ID for the domain above
+acm_certificate_arn = "" # ACM cert ARN in the SAME region as the ALB
+
+# --- Alerting ----------------------------------------------------------
+alert_email = "" # e.g. "ops@example.com" — leave blank to skip the SNS email subscription
